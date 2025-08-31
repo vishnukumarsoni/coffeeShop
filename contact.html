@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Coffee Shop:-</title>
+<style>
+  :root {
+    --bg-color: #ffffff;
+    --text-color: #374151;
+    --text-muted: #6b7280;
+    --primary-color: #111827;
+    --accent-color: #000000;
+    --card-bg: #f9fafb;
+    --card-shadow: rgba(0, 0, 0, 0.07);
+    --border-radius: 0.75rem;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    --transition-fast: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Reset and base styles */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    background-image: url("https://png.pngtree.com/background/20230425/original/pngtree-photo-in-a-coffee-shop-picture-image_2468627.jpg");
+    background-size: cover;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    image-rendering: crisp-edges;
+
+  }
+  a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+  a:hover,
+  button:hover {
+    color: #4b4b4b;
+  }
+  button {
+    font-family: inherit;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--bg-color);
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1rem 0;
+    z-index: 10;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: -0.02em;
+    color: var(--primary-color);
+    user-select: none;
+  }
+  nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-muted);
+  }
+  nav li {
+    cursor: pointer;
+    transition: color var(--transition-fast);
+  }
+  nav li:hover,
+  nav li:focus {
+    color: var(--accent-color);
+    outline: none;
+  }
+  nav li[aria-current="page"] {
+    color: var(--accent-color);
+    font-weight: 700;
+    cursor: default;
+  }
+
+  /* Hero Section */
+  .hero {
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+    text-align: center;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #2863e1;
+  }
+  .hero p {
+    font-size: 1.25rem;
+    color: var(--text-muted);
+  }
+
+  /* Contact Section */
+  main {
+    padding-top: 3rem;
+    padding-bottom: 5rem;
+  }
+  .contact-card {
+    background: #6d8297;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: var(--border-radius);
+    box-shadow: 0 3px 16px var(--card-shadow);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .contact-card h2 {
+    font-weight: 700;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+    text-align: center;
+  }
+  p.contact-intro {
+    color: #1dfbf9;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  label {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--primary-color);
+    margin-bottom: 0.4rem;
+  }
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    width: 100%;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid #d1d5db;
+    border-radius: var(--border-radius);
+    resize: vertical;
+    transition: border-color var(--transition-fast);
+    font-family: var(--font-sans);
+    color: var(--text-color);
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  textarea:focus {
+    border-color: var(--accent-color);
+    outline: none;
+  }
+  textarea {
+    min-height: 120px;
+  }
+  button#send-btn {
+    background-color: var(--accent-color);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 0.85rem 0;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+  }
+  button#send-btn:hover,
+  button#send-btn:focus {
+    background-color: #4b4b4b;
+    outline: none;
+  }
+
+  /* Success message */
+  .success-message {
+    background-color: #d1fae5;
+    color: #065f46;
+    padding: 1rem 1.25rem;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(6, 95, 70, 0.15);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav aria-label="Primary navigation">
+      <div class="logo" tabindex="0">Coffee Shop Contact:-</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="what's New.html">What's New</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero container" aria-labelledby="hero-title">
+  <h1 id="hero-title">Get in Touch with Brew Bliss Coffee</h1>
+  <p class="contact-intro">Have questions or want to share feedback? We’d love to hear from you! Fill out the form below and we’ll get back to you shortly.</p>
+</section>
+
+<main class="container" role="main">
+  <section class="contact-card" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact Us</h2>
+    <form id="contact-form" novalidate>
+      <div>
+        <label for="name">Name <span aria-hidden="true" style="color: #dc2626;">*</span></label>
+        <input type="text" id="name" name="name" required minlength="2" aria-required="true" aria-describedby="name-error" />
+        <div id="name-error" aria-live="polite" style="color:#dc2626; font-size:0.9rem; height:1.2rem;"></div>
+      </div>
+      <div>
+        <label for="email">Email <span aria-hidden="true" style="color: #dc2626;">*</span></label>
+        <input type="email" id="email" name="email" required aria-required="true" aria-describedby="email-error" />
+        <div id="email-error" aria-live="polite" style="color:#dc2626; font-size:0.9rem; height:1.2rem;"></div>
+      </div>
+      <div>
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" name="subject" />
+      </div>
+      <div>
+        <label for="message">Message <span aria-hidden="true" style="color: #dc2626;">*</span></label>
+        <textarea id="message" name="message" required minlength="10" aria-required="true" aria-describedby="message-error"></textarea>
+        <div id="message-error" aria-live="polite" style="color:#dc2626; font-size:0.9rem; height:1.2rem;"></div>
+      </div>
+      <button type="submit" id="send-btn">Send Message</button>
+    </form>
+    <div id="success-message" class="success-message" role="alert" style="display:none; margin-top:1rem;">
+      Thank you for contacting us! We will respond shortly.
+    </div>
+  </section>
+</main>
+
+<script>
+  (function(){
+    'use strict';
+
+    const form = document.getElementById('contact-form');
+    const successMessage = document.getElementById('success-message');
+
+    // Error message containers
+    const nameError = document.getElementById('name-error');
+    const emailError = document.getElementById('email-error');
+    const messageError = document.getElementById('message-error');
+
+    function validateEmail(email) {
+      // Simple email regex
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email.toLowerCase());
+    }
+
+    form.addEventListener('submit', function(event){
+      event.preventDefault();
+
+      // Clear previous errors
+      nameError.textContent = '';
+      emailError.textContent = '';
+      messageError.textContent = '';
+      successMessage.style.display = 'none';
+
+      let valid = true;
+
+      // Validate Name
+      const nameVal = form.name.value.trim();
+      if(nameVal.length < 2){
+        nameError.textContent = 'Please enter at least 2 characters.';
+        valid = false;
+      }
+
+      // Validate Email
+      const emailVal = form.email.value.trim();
+      if(!validateEmail(emailVal)){
+        emailError.textContent = 'Please enter a valid email address.';
+        valid = false;
+      }
+
+      // Validate Message
+      const messageVal = form.message.value.trim();
+      if(messageVal.length < 10){
+        messageError.textContent = 'Please enter a message of at least 10 characters.';
+        valid = false;
+      }
+
+      if(!valid){
+        return;
+      }
+
+      // Simulate sending message - just show success for demo
+      successMessage.style.display = 'block';
+      form.reset();
+      form.name.focus();
+    });
+  })();
+</script>
+</body>
+</html>
+ 

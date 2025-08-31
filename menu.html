@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Coffee Shop:-</title>
+<style>
+  /* CSS Variables for theming */
+  :root {
+    --bg-color: #ffffff;
+    --text-color: #374151;
+    --text-muted: #6b7280;
+    --primary-color: #1f2937;
+    --accent-color: #7c3aed;
+    --card-bg: #f9fafb;
+    --card-shadow: rgba(0,0,0,0.07);
+    --border-radius: 0.75rem;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  }
+
+  /* Reset and base styles */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    background-image: url("https://wallpaperaccess.com/full/373999.jpg");
+    background-size: cover;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+  }
+  a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+  a:hover,
+  button:hover {
+    color: #5b21b6;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--bg-color);
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1rem 0;
+    z-index: 10;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--primary-color);
+  }
+  nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 1.5rem;
+  }
+  nav li {
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--text-muted);
+  }
+  nav li:hover,
+  nav li:focus {
+    color: var(--accent-color);
+    cursor: pointer;
+  }
+
+  /* Hero Section */
+  .hero {
+    padding-top: 4rem;
+    padding-bottom: 3rem;
+    text-align: center;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: white;
+  }
+  .hero p {
+    font-size: 1.25rem;
+    color: #13daac;
+  }
+
+  /* Menu & Form Section */
+  main {
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 3rem;
+  }
+
+  /* Menu List */
+  .menu-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+    gap: 1.5rem;
+  }
+  .menu-item {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px var(--card-shadow);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .menu-item:hover,
+  .menu-item:focus-within {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px var(--card-shadow);
+  }
+  .item-header {
+    margin-bottom: 0.75rem;
+  }
+  .item-name {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--primary-color);
+  }
+  .item-description {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    flex-grow: 1;
+  }
+  .item-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--accent-color);
+  }
+  .item-actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.75rem;
+  }
+  button.action-btn {
+    flex: 1;
+    background: transparent;
+    border: 2px solid var(--accent-color);
+    border-radius: var(--border-radius);
+    color: var(--accent-color);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.4rem 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  button.action-btn:hover,
+  button.action-btn:focus {
+    background-color: var(--accent-color);
+    color: #fff;
+    outline: none;
+  }
+
+  /* Form Side */
+  .form-container {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px var(--card-shadow);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    position: sticky;
+    top: 5rem;
+  }
+  .form-container h2 {
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+  }
+  label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--primary-color);
+    margin-bottom: 0.3rem;
+    display: block;
+  }
+  input[type="text"],
+  input[type="number"],
+  input[type="url"],
+  textarea {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    font-size: 1rem;
+    border-radius: var(--border-radius);
+    border: 1.5px solid #144ca0; /* gray-300 */
+    resize: vertical;
+    transition: border-color 0.3s ease;
+  }
+  input[type="text"]:focus,
+  input[type="number"]:focus,
+  input[type="url"]:focus,
+  textarea:focus {
+    border-color: var(--accent-color);
+    outline: none;
+  }
+  textarea {
+    min-height: 80px;
+  }
+  button#add-btn {
+    background-color: var(--accent-color);
+    border: none;
+    color: rgb(239, 232, 232);
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: var(--border-radius);
+    padding: 0.75rem 0;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button#add-btn:hover,
+  button#add-btn:focus {
+    background-color: #5b21b6;
+    outline: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    main {
+      grid-template-columns: 1fr;
+    }
+    .form-container {
+      position: relative;
+      top: auto;
+    }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav aria-label="Main navigation">
+      <div class="logo" tabindex="0">Coffee Shop Menu:-</div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="what's New.html">What's New</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<section class="hero container" aria-labelledby="hero-title">
+  <h1 id="hero-title">Manage Your Coffee Menu</h1>
+  <p>Effortlessly add, edit, and remove your coffee shop's delicious offerings.</p>
+</section>
+<main class="container">
+  <section aria-label="Coffee menu" class="menu-list" id="menu-list" tabindex="0" >
+    <!-- Menu Items added here by JS -->
+  </section>
+  <section class="form-container" aria-labelledby="form-title">
+    <h2 id="form-title">Add / Buy Menu Item</h2>
+    <form id="menu-form" autocomplete="off">
+      <input type="hidden" id="edit-index" />
+      <div>
+        <label for="name">Coffee Name</label>
+        <input type="text" id="name" name="name" required minlength="1" placeholder="E.g. Caramel Latte" />
+      </div>
+      <div>
+        <label for="im">Image URL</label>
+        <input type="url" id="im" name="image" placeholder="Paste image URL" />
+      </div>
+      <div>
+        <label for="description">Description</label>
+        <textarea id="description" name="description" placeholder="E.g. Smooth blend with caramel syrup" rows="3"></textarea>
+      </div>
+      <div>
+        <label for="price">Price ($)</label>
+        <input type="number" id="price" name="price" required min="0" step="0.01" placeholder="E.g. 3.50" />
+      </div>
+      <button type="submit" id="add-btn">Add Item</button>
+    </form>
+  </section>
+</main>
+
+<script>
+  (function(){
+    'use strict';
+
+    // Elements
+    const menuList = document.getElementById('menu-list');
+    const form = document.getElementById('menu-form');
+    const nameInput = document.getElementById('name');
+    const imageInput = document.getElementById('im'); // Added
+    const descriptionInput = document.getElementById('description');
+    const priceInput = document.getElementById('price');
+    const editIndexInput = document.getElementById('edit-index');
+    const addBtn = document.getElementById('add-btn');
+
+    // Menu data in memory
+    let menuItems = [
+      { name: 'Espresso', image: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&q=80', description: 'Strong, bold single shot of espresso', price: 2.5 },
+      { name: 'Cappuccino', image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80', description: 'Espresso with steamed milk foam', price: 3.5 },
+      { name: 'Americano', image: 'https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80', description: 'Espresso with hot water', price: 2.75 },
+      { name: 'Mocha', image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80', description: 'Chocolate and espresso with steamed milk', price: 4.0 }
+    ];
+
+    // Render menu items
+    function renderMenu() {
+      menuList.innerHTML = '';
+      if(menuItems.length === 0) {
+        menuList.innerHTML = '<p style="color: var(--text-muted); font-style: italic;">No menu items. Add some delicious coffees!</p>';
+        return;
+      }
+      menuItems.forEach((item, index) => {
+        const card = document.createElement('article');
+        card.className = 'menu-item';
+        card.tabIndex = 0;
+
+        // IMAGE
+        if (item.image) {
+          const img = document.createElement('img');
+          img.src = item.image;
+          img.alt = item.name;
+          img.style.width = '100%';
+          img.style.height = '160px';
+          img.style.objectFit = 'cover';
+          img.style.borderRadius = '0.5rem';
+          img.style.marginBottom = '0.75rem';
+          card.appendChild(img);
+        }
+
+        const header = document.createElement('div');
+        header.className = 'item-header';
+
+        const name = document.createElement('h3');
+        name.className = 'item-name';
+        name.textContent = item.name;
+        name.id = `menu-item-name-${index}`;
+        header.appendChild(name);
+
+        const description = document.createElement('p');
+        description.className = 'item-description';
+        description.textContent = item.description || 'No description provided.';
+
+        const footer = document.createElement('div');
+        footer.className = 'item-footer';
+
+        const price = document.createElement('span');
+        price.textContent = '$' + item.price.toFixed(2);
+        footer.appendChild(price);
+
+        // Action buttons
+        const actions = document.createElement('div');
+        actions.className = 'item-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.className = 'action-btn';
+        editBtn.textContent = 'Buy';
+        editBtn.setAttribute('aria-label', `Buy ${item.name}`);
+        editBtn.addEventListener('click', () => {
+          enterEditMode(index);
+        });
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'action-btn';
+        deleteBtn.textContent = 'Cancle';
+        deleteBtn.setAttribute('aria-label', `Cancle ${item.name}`);
+        deleteBtn.addEventListener('click', () => {
+          deleteItem(index);
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(deleteBtn);
+
+        card.appendChild(header);
+        card.appendChild(description);
+        card.appendChild(footer);
+        card.appendChild(actions);
+
+        menuList.appendChild(card);
+      });
+    }
+
+    // Add or update item
+    form.addEventListener('submit', function(event){
+      event.preventDefault();
+      const nameVal = nameInput.value.trim();
+      const imageVal = imageInput.value.trim();
+      const descVal = descriptionInput.value.trim();
+      const priceVal = parseFloat(priceInput.value);
+
+      if(!nameVal || isNaN(priceVal) || priceVal < 0){
+        alert('Please enter a valid name and price.');
+        return;
+      }
+
+      const editIndex = editIndexInput.value;
+      if(editIndex === ''){
+        // Add new item
+        menuItems.push({name: nameVal, image: imageVal, description: descVal, price: priceVal});
+      } else {
+        // Update existing item
+        const index = parseInt(editIndex);
+        menuItems[index] = {name: nameVal, image: imageVal, description: descVal, price: priceVal};
+      }
+      resetForm();
+      renderMenu();
+    });
+
+    // Enter edit mode for an item
+    function enterEditMode(index){
+      const item = menuItems[index];
+      nameInput.value = item.name;
+      imageInput.value = item.image || '';
+      descriptionInput.value = item.description;
+      priceInput.value = item.price.toFixed(2);
+      editIndexInput.value = index;
+      addBtn.textContent = 'Update Item';
+      nameInput.focus();
+    }
+
+    // Delete an item
+    function deleteItem(index){
+      if(confirm(`Are you sure you want to delete "${menuItems[index].name}"?`)){
+        menuItems.splice(index, 1);
+        if(editIndexInput.value == index){
+          resetForm();
+        }
+        renderMenu();
+      }
+    }
+
+    // Reset form to add mode
+    function resetForm(){
+      editIndexInput.value = '';
+      form.reset();
+      addBtn.textContent = 'Add Item';
+    }
+
+    // Initial render
+    renderMenu();
+  })();
+</script>
+</body>
+</html>
+
